@@ -1,0 +1,30 @@
+[Unit]
+Description=XHS Search — MCP Wrapper Server
+After=network.target xhs-api.service
+Wants=xhs-api.service
+
+[Service]
+# ── Change these to match your server ──────────────────────────
+User=YOUR_USERNAME
+Group=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME/xhs-search-mcp
+
+# ── Load environment variables ─────────────────────────────────
+EnvironmentFile=/home/YOUR_USERNAME/xhs-search-mcp/.env
+
+# ── MCP server command ─────────────────────────────────────────
+ExecStart=/home/YOUR_USERNAME/xhs-search-mcp/venv/bin/python \
+    server.py
+
+# ── Restart policy ─────────────────────────────────────────────
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+# ── Logging ────────────────────────────────────────────────────
+StandardOutput=append:/home/YOUR_USERNAME/xhs-search-mcp/logs/mcp-server.log
+StandardError=append:/home/YOUR_USERNAME/xhs-search-mcp/logs/mcp-server-error.log
+
+[Install]
+WantedBy=multi-user.target
